@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "equipelytra",
+	"version": "${version}",
+	"name": "Equipelytra",
+	"description": "Automatically equips an elytra from your inventory on double-jump, and swaps your chestplate back on landing.",
+	"authors": [
+		"Dabru Anikait"
+	],
+	"contact": {
+		"sources": "https://github.com/kait-ro/equipelytra"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/equipelytra/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"kaitro.equipelytra.client.EquipelytraClient"
+		],
+		"modmenu": [
+			"kaitro.equipelytra.client.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		{
+			"config": "equipelytra.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"recommends": {
+		"modmenu": "*"
+	}
+}
