@@ -11,6 +11,12 @@ blocked by a local toolchain mismatch (project targets Java 25, the dev machine 
 Java 21), and the decision at that point was to drop it rather than install a Java 25
 JDK. The code below is a single, never-tested first draft.
 
+A CI build was also attempted (run on commit `0bec745`, Dec 1 2026) and failed for a
+separate reason: `build.gradle` line 41 calls `modCompileOnly()` with the ModMenu
+dependency still set to the placeholder version `REPLACE_ME`, which Gradle can't
+resolve. This confirms the `modmenu_version` placeholder noted below was never filled
+in. No further CI runs are planned since the project is abandoned.
+
 ## Intended features
 
 - Double-jump (first jump while grounded, second jump within a short window while
@@ -42,7 +48,9 @@ JDK. The code below is a single, never-tested first draft.
 - `src/client/java/kaitro/equipelytra/client/ModMenuIntegration.java` — ModMenu screen.
   Written, never tested. Requires `modmenu_version` in `gradle.properties` to actually
   be filled in (it's a placeholder, `REPLACE_ME`, right now) and the
-  `maven.terraformersmc.com` repository to resolve.
+  `maven.terraformersmc.com` repository to resolve. This is what broke the CI build
+  (see Status above): the same placeholder is referenced directly in `build.gradle`
+  line 41.
 - Old Fabric-template leftovers (`Equipelytra.java`, the `mixin` package, the main
   mixins json) were meant to be deleted since this mod never needed mixins and is
   client-only, but deletion was never confirmed as actually done in the real repo.
@@ -64,7 +72,8 @@ model's training cutoff, well before Minecraft 26.3 existed.
 ## To actually resume this
 
 1. Install a Java 25 JDK, point `JAVA_HOME`/Gradle's toolchain at it.
-2. Fill in `modmenu_version` in `gradle.properties` (check
+2. Fill in `modmenu_version` in `gradle.properties` and the matching reference in
+   `build.gradle` line 41 (check
    [modrinth.com/mod/modmenu/versions](https://modrinth.com/mod/modmenu/versions) for
    a build matching Minecraft 26.3).
 3. Delete the dead files listed above if not already gone.
